@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Peer Tutoring</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Peer Tutoring</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="./">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./signup.html">Sign Up</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="logout-btn">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div id="auth-required" class="text-center py-5" style="display: none;">
+            <h3>Please login to view your dashboard</h3>
+            <a href="./login.html" class="btn btn-primary mt-3">Go to Login</a>
+        </div>
+
+        <div id="dashboard-content" style="display: none;">
+            <div class="row mb-4">
+                <div class="col">
+                    <h2>Welcome, <span id="user-name"></span>!</h2>
+                    <p class="text-muted">Role: <span id="user-role" class="badge bg-primary"></span></p>
+                </div>
+            </div>
+
+            <div id="learner-section" style="display: none;">
+                <div class="row mb-4">
+                    <div class="col">
+                        <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#findTutorModal">
+                            Find a Tutor
+                        </button>
+                        <a href="./insights.html" class="btn btn-outline-primary btn-lg ms-2">View Analytics</a>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>My Sessions</h3>
+                        <div id="learner-sessions">
+                            <p class="text-muted">No sessions yet</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Profile Info</h3>
+                        <div id="learner-profile"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tutor-section" style="display: none;">
+                <div class="row mb-4">
+                    <div class="col">
+                        <button class="btn btn-primary btn-lg" onclick="loadPendingRequests()">
+                            View Requests
+                        </button>
+                        <a href="./insights.html" class="btn btn-outline-primary btn-lg ms-2">View Analytics</a>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Pending Requests</h3>
+                        <div id="pending-requests">
+                            <p class="text-muted">No pending requests</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>My Sessions</h3>
+                        <div id="tutor-sessions">
+                            <p class="text-muted">No sessions yet</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Profile Info</h3>
+                        <div id="tutor-profile"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="findTutorModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Find a Tutor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="subject-select" class="form-label">Select Subject</label>
+                        <select class="form-select" id="subject-select">
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="searchTutors()">Search Tutors</button>
+
+                    <div id="tutor-results" class="mt-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>

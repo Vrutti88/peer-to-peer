@@ -1,0 +1,42 @@
+===============================================
+FIREBASE REQUIREMENTS - MUST ACTIVATE THESE
+===============================================
+
+This application requires you to activate the following in Firebase Console:
+
+1. FIRESTORE DATABASE
+   ✓ Go to: Firestore Database
+   ✓ Create database in PRODUCTION MODE
+   ✓ Choose location (e.g., us-central1)
+   ✓ Set Security Rules (see FIREBASE_SETUP.md)
+
+2. AUTHENTICATION - EMAIL/PASSWORD
+   ✓ Go to: Authentication → Sign-in method
+   ✓ Click: Email/Password
+   ✓ Enable: Email/Password
+   ✓ Save
+
+3. AUTHENTICATION - GOOGLE SIGN-IN
+   ✓ Go to: Authentication → Sign-in method
+   ✓ Click: Google
+   ✓ Enable: Google
+   ✓ Select support email
+   ✓ Save
+
+4. FIREBASE CONFIG
+   ✓ Go to: Project Settings (gear icon)
+   ✓ Scroll to: Your apps → Web app
+   ✓ Copy: Firebase configuration
+   ✓ Update: js/firebase-config.js
+
+OPTIONAL (AUTOMATIC):
+- Firestore Indexes → Auto-created when needed (click error link)
+- Authorized Domains → localhost already included
+
+===============================================
+THAT'S ALL YOU NEED TO ACTIVATE!
+===============================================
+
+Everything else works automatically once these 4 things are set up.
+
+See QUICKSTART.md for step-by-step instructions.
